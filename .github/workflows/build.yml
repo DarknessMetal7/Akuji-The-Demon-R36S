@@ -14,7 +14,7 @@ jobs:
           sudo sed -i '/^Types:/a Architectures: amd64' /etc/apt/sources.list.d/ubuntu.sources
           printf '%s\n' 'deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble main universe' 'deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main universe' 'deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble-security main universe' | sudo tee /etc/apt/sources.list.d/arm64.list
           sudo apt-get update
-          sudo apt-get install -y gcc-aarch64-linux-gnu libsdl2-dev:arm64 zip file
+          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libsdl2-dev:arm64 zip
       - name: Compilar para R36S (aarch64)
         run: |
           aarch64-linux-gnu-gcc -O2 -std=gnu11 -Wall -Isource -I/usr/include/SDL2 source/main.c source/motor.c source/bgm.c -o akuji-r36s -L/usr/lib/aarch64-linux-gnu -lSDL2 -lm
